@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://btxj7qg63smil"]
+
+[ext_resource type="FontFile" uid="uid://bpaegc6lsovqt" path="res://assets/Fonts/CC Wild Words Roman.ttf" id="1_2wh52"]
+[ext_resource type="Script" uid="uid://dd8naxm5tggqr" path="res://scripts/newgame.gd" id="2_ow34m"]
+[ext_resource type="Texture2D" uid="uid://dwc8dd51xoi1h" path="res://assets/kenney_platformerpack/Spritesheets/spritesheet_alien.png" id="3_l72w3"]
+[ext_resource type="AudioStream" uid="uid://dxu5die4ngums" path="res://assets/sekuora-funny-bgm-240795.wav" id="4_ow34m"]
+
+[node name="MainMenu" type="MarginContainer" unique_id=953855745]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=823415537]
+layout_mode = 2
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1834298653]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+alignment = 1
+
+[node name="Tutor6" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=421074592]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86788946, 0.3305875, 0.3199595, 1)
+theme_override_fonts/font = ExtResource("1_2wh52")
+theme_override_font_sizes/font_size = 50
+text = "Tutor6"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer" unique_id=1227699621]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+alignment = 1
+
+[node name="newgame" type="LinkButton" parent="HBoxContainer/VBoxContainer/VBoxContainer" unique_id=356179921]
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.9490196, 0.9490196, 0.23921569, 1)
+theme_override_fonts/font = ExtResource("1_2wh52")
+theme_override_font_sizes/font_size = 40
+text = "New Game"
+script = ExtResource("2_ow34m")
+scene_to_load = "Level 1"
+
+[node name="stageselect" type="LinkButton" parent="HBoxContainer/VBoxContainer/VBoxContainer" unique_id=838157557]
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.9490196, 0.9490196, 0.30588236, 1)
+theme_override_fonts/font = ExtResource("1_2wh52")
+theme_override_font_sizes/font_size = 40
+text = "Stage Select"
+
+[node name="CenterContainer" type="CenterContainer" parent="HBoxContainer" unique_id=556782779]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/CenterContainer" unique_id=548815480]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+texture = ExtResource("3_l72w3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1508635647]
+stream = ExtResource("4_ow34m")
+autoplay = true
+
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/VBoxContainer/newgame" to="HBoxContainer/VBoxContainer/VBoxContainer/newgame" method="_on_pressed"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/VBoxContainer/stageselect" to="HBoxContainer/VBoxContainer/VBoxContainer/newgame" method="_on_stageselect_pressed"]

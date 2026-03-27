@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://b7uudcctp0vf1"]
+
+[ext_resource type="Script" uid="uid://dgll414sohnxx" path="res://scripts/stage_select.gd" id="1_w5612"]
+
+[node name="StageSelect" type="ColorRect" unique_id=2021755963]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.73985463, 0.19419017, 0.74567276, 1)
+script = ExtResource("1_w5612")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=616408430]
+layout_mode = 0
+offset_left = 488.0
+offset_top = 204.0
+offset_right = 663.0
+offset_bottom = 443.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+alignment = 1
+
+[node name="lv1" type="Button" parent="VBoxContainer" unique_id=973432775]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 0.14509805, 1)
+theme_override_font_sizes/font_size = 50
+text = "Level 1"
+icon_alignment = 1
+
+[node name="lv2" type="Button" parent="VBoxContainer" unique_id=1168024649]
+layout_mode = 2
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 0.07450981, 1)
+theme_override_font_sizes/font_size = 50
+text = "Level 2"
+
+[node name="baack" type="Button" parent="VBoxContainer" unique_id=722374236]
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.9490196, 0.9490196, 0.105882354, 1)
+theme_override_font_sizes/font_size = 50
+text = "Back"
+
+[connection signal="pressed" from="VBoxContainer/lv1" to="." method="_on_lv_1_pressed"]
+[connection signal="pressed" from="VBoxContainer/lv2" to="." method="_on_lv_2_pressed"]
+[connection signal="pressed" from="VBoxContainer/baack" to="." method="_on_baack_pressed"]
